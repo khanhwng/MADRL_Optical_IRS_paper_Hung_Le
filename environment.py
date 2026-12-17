@@ -8,7 +8,7 @@ from matplotlib.patches import Circle
 import random
 from matplotlib import cm
 from matplotlib.colors import ListedColormap
-
+import matplotlib as mpl
 class IRS_env(gym.Env):
     def __init__(self,
         ###################### IRS parameters ###########################
@@ -463,7 +463,7 @@ class IRS_env(gym.Env):
         # Lấy 80% đầu của cmap 'Greys' để làm màu nhạt
         from matplotlib import cm
         from matplotlib.colors import ListedColormap
-        greys_light = cm.get_cmap('Greys', 256)
+        greys_light = mpl.colormaps.get_cmap("Greys").resampled(256)
         new_cmap = ListedColormap(greys_light(np.linspace(0, 0.7, 256)))
         # print(self.heatmap_CLWC())
         c = ax.pcolormesh(x, y, self.CLWC[::-1,:], cmap=new_cmap, shading='auto',vmin=0.0, vmax=np.max(self.heatmap_cloud))

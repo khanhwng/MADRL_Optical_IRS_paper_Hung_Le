@@ -48,6 +48,6 @@ def parse_args():
     parser.add_argument("--Hcl", type=str, default=2e3, help="Vertical extent of clouds (m)")
 
     # DRL parameters
-    parser.add_argument("--episodes", type=str, default=4000, help="The number of episodes")
+    parser.add_argument("--episodes", type=int, default=4000, help="The number of episodes")
 
     return parser.parse_args()
